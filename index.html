@@ -13,84 +13,29 @@
 <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--bg:#10151c;--panel:#18202b;--ink:#eef2f6;--mute:#9fb0c2;--acc:#ff6a3d;--line:#263243}
-@media (prefers-color-scheme:light){:root{--bg:#f6f4ef;--panel:#fff;--ink:#16202b;--mute:#566577;--acc:#d9481c;--line:#e0dbd0}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--acc)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-header.hero{position:relative;width:100%;min-height:42vh;margin:0 auto;display:flex;align-items:flex-end;background:#000 url(img/speed-valley-hero.jpg) center/cover}
-header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.82))}
-.hero .wrap{position:relative;z-index:1;padding-bottom:40px;color:#fff}
-.hero h1{margin:0 0 16px;line-height:0;text-align:center}
-.hero h1 img{height:clamp(120px,18vw,220px);width:auto;display:block;margin:0 auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))}
-.hero p{font-size:clamp(1.05rem,2.4vw,1.4rem);margin:0;max-width:680px;color:#e8edf3}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:18px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
-nav a{text-decoration:none;color:var(--mute);font-size:.92rem}
-nav a:hover{color:var(--ink)}
-.lang{margin-left:auto;display:flex;gap:6px}
-.lang button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:3px 10px;border-radius:6px;cursor:pointer;font:inherit;font-size:.85rem}
-.lang button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-section{padding:44px 0 8px}
-h2{font-size:1.7rem;margin:0 0 16px;letter-spacing:-.01em}
-h3{margin:22px 0 6px;font-size:1.12rem}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-.card h3{margin-top:0}
-table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-th,td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{width:34%;color:var(--mute);font-weight:600}
-tr:last-child th,tr:last-child td{border-bottom:0}
-.shots{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.shots-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:14px;align-items:start}
-.video-column{position:sticky;top:66px;display:grid;gap:14px}
-.video-column iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}
-.shots a{display:block;position:relative;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:16/9}
-.shots img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
-.shots a:hover img{transform:scale(1.04)}
-.shots span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 6px;font-size:.82rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
-.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:600}
-.copy{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 12px}
-.copy b{color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-.copy button{float:right;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:6px;cursor:pointer;font-size:.78rem;padding:2px 8px}
-ul.f{padding-left:20px;margin:0}
-footer{margin-top:50px;padding:28px 0 50px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
-[data-l]{display:none}
-html[lang=en] [data-l=en],html[lang=it] [data-l=it]{display:revert}
-html[lang=en] span[data-l=en],html[lang=it] span[data-l=it]{display:inline}
-html[lang=en] .copy b[data-l=en],html[lang=it] .copy b[data-l=it]{display:block}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}
-.lb.on{display:flex}
-.lb img{max-width:96vw;max-height:94vh}
-@media (max-width:800px){
- .shots-layout{grid-template-columns:1fr}
- .video-column{position:static}
-}
-@media print{
- @page{size:A4;margin:12mm}
- body{font-size:11pt;background:#fff;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- nav,.btn,.copy button{display:none!important}
- header.hero{min-height:0;height:70mm}
- section{padding:14px 0 0;break-inside:auto}
- h2,h3{break-after:avoid}
- .card,.copy,table,tr{break-inside:avoid}
- .shots{grid-template-columns:repeat(3,1fr)}
- .shots a{break-inside:avoid}
- footer{margin-top:16px;padding:10px 0}
- .shots-layout{grid-template-columns:1fr}
- .video-column{position:static}
-}
+:root{--bg:#101412;--panel:#1a211d;--ink:#f5f4e9;--mute:#b3bcb1;--acc:#f5ce32;--line:#39423a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--acc)}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:4px}.wrap{width:min(100% - 48px,1200px);margin:auto}
+header.hero{position:relative;min-height:660px;display:flex;align-items:flex-end;background:#1e2b20 url(img/speed-valley-hero.jpg) center 50%/cover no-repeat;isolation:isolate}header.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,15,12,.93) 0%,rgba(9,15,12,.75) 38%,rgba(9,15,12,.15) 78%),linear-gradient(0deg,rgba(9,15,12,.7),transparent 45%)}.hero .wrap{padding:115px 0 80px}.hero-logo{position:absolute;top:30px;right:max(24px,calc((100vw - 1200px)/2));width:clamp(110px,15vw,190px);height:auto;filter:drop-shadow(0 5px 20px #0008)}.eyebrow{color:var(--acc);font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(4rem,9vw,8rem);line-height:.87;letter-spacing:-.07em;font-weight:900;font-style:italic;text-transform:uppercase;margin:18px 0 24px;max-width:700px}.hero h1 span{display:block;color:var(--acc)}.hero p{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:600px;color:#e5e9df;margin:0 0 25px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px}.hero-actions .secondary{color:#fff;background:#ffffff18;border:1px solid #ffffff80}
+nav{position:sticky;top:0;z-index:5;background:#101412ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:25px;align-items:center;overflow-x:auto;padding-top:15px;padding-bottom:15px;white-space:nowrap}nav a{text-decoration:none;color:#c1c9be;font-size:.78rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase}nav a:hover{color:var(--acc)}.lang{margin-left:auto;display:flex;gap:4px}.lang button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:5px 9px;cursor:pointer;font:inherit;font-size:.75rem}.lang button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#161911}
+section{padding:80px 0 0;scroll-margin-top:60px}section>h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.05;letter-spacing:-.04em;text-transform:uppercase;font-style:italic;margin:0 0 25px}section>h2:before{content:"";display:block;width:48px;height:5px;background:var(--acc);margin-bottom:18px}h3{margin:25px 0 8px;font-size:1.15rem}p{color:#cbd2c7}strong{color:#fff}#about{max-width:850px}#about p{font-size:1.08rem}.grid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);padding:25px;min-height:190px}.card h3{margin-top:0;color:var(--acc);text-transform:uppercase;font-size:1rem;letter-spacing:.03em}.card p{margin-bottom:0;font-size:.95rem}table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line)}th,td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}th{width:30%;color:var(--mute);font-weight:600}tr:last-child th,tr:last-child td{border-bottom:0}
+.shots{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.shots-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:16px;align-items:start}.video-column{position:sticky;top:80px;display:grid;gap:14px}.video-column iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}.shots a{display:block;position:relative;overflow:hidden;background:#000;aspect-ratio:16/9}.shots img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.shots a:hover img{transform:scale(1.04)}.shots span{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 9px;font-size:.8rem;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85))}.btn{display:inline-block;background:var(--acc);color:#141811;text-decoration:none;padding:13px 20px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;font-weight:850}.btn:hover{filter:brightness(1.1)}.copy{background:var(--panel);border:1px solid var(--line);padding:20px;margin:0 0 12px;color:#dce2d7}.copy b{color:var(--acc);font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}.copy button{float:right;border:1px solid #728073;background:transparent;color:#fff;cursor:pointer;font-size:.78rem;padding:5px 12px}ul.f{padding-left:20px;margin:0;color:#cbd2c7}ul.f li{margin-bottom:8px}footer{margin-top:80px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+[data-l]{display:none}html[lang=en] [data-l=en],html[lang=it] [data-l=it]{display:revert}html[lang=en] span[data-l=en],html[lang=it] span[data-l=it]{display:inline}html[lang=en] .copy b[data-l=en],html[lang=it] .copy b[data-l=it]{display:block}.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}.lb.on{display:flex}.lb img{max-width:96vw;max-height:90vh}.lb button{position:absolute;right:20px;top:20px;background:#242b25;color:white;border:1px solid white;font-size:1.5rem;width:44px;height:44px;cursor:pointer}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shots-layout{grid-template-columns:1fr}.video-column{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}header.hero{min-height:620px;background-position:60% center}.hero .wrap{padding-bottom:60px}}
+@media(max-width:520px){.wrap{width:min(100% - 32px,1200px)}header.hero{min-height:650px}.hero-logo{top:20px;right:16px;width:105px}.hero h1{font-size:clamp(3.6rem,16vw,5rem)}.hero p{font-size:1rem}.grid,.video-column{grid-template-columns:1fr}section{padding-top:60px}th,td{padding:10px;font-size:.88rem}nav .wrap{gap:18px}.shots{gap:6px}.shots span{font-size:.68rem;padding:20px 7px 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shots img{transition:none}}
+@media print{@page{size:A4;margin:12mm}body{font-size:11pt;background:#fff;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}p,ul.f{color:#000}nav,.btn,.copy button,.hero-logo{display:none!important}header.hero{min-height:0;height:70mm}.hero .wrap{padding:20px 0}.hero h1{font-size:36pt}section{padding:14px 0 0}h2,h3{break-after:avoid}.card,.copy,table,tr{break-inside:avoid;color:#000;background:#eee}.shots{grid-template-columns:repeat(3,1fr)}.shots-layout{grid-template-columns:1fr}.video-column{position:static}footer{margin-top:16px;padding:10px 0}}
 </style>
 </head>
 <body>
 
 <header class="hero">
+  <img class="hero-logo" src="img/speedvalley-logo.png" alt="Speed Valley logo">
   <div class="wrap">
-    <h1><img src="img/speedvalley-logo.jpg" alt="Speed Valley"></h1>
+    <div class="eyebrow">Independent racing game · Press kit</div>
+    <h1>Speed <span>Valley</span></h1>
     <p data-l="en">Open-world miniature rally and racing. Explore the valley, enter tracks of every kind, build your own engines in EngineLAB — and meet other players along the way.</p>
     <p data-l="it">Rally e corse in miniatura in un open world. Esplora la valle, accedi a piste di ogni tipo, crea il tuo motore con EngineLAB e incontra altri giocatori.</p>
+    <div class="hero-actions"><a class="btn" href="#shots"><span data-l="en">Explore the game</span><span data-l="it">Scopri il gioco</span> ↗</a><a class="btn secondary" href="speed-valley-screenshots.zip" download><span data-l="en">Download screenshots</span><span data-l="it">Scarica le immagini</span> ↓</a></div>
   </div>
 </header>
 
@@ -174,6 +119,8 @@ html[lang=en] .copy b[data-l=en],html[lang=it] .copy b[data-l=it]{display:block}
   <p data-l="it">Catturate dal gioco, senza ritocchi. Clic per ingrandire.</p>
   <div class="shots-layout">
   <div class="shots">
+    <a href="img/ingame-1080p.png"><img loading="lazy" src="img/ingame-1080p-thumb.jpg" alt=""><span data-l="en">Race start</span><span data-l="it">Partenza della gara</span></a>
+    <a href="img/valley-navigation.png"><img loading="lazy" src="img/valley-navigation-thumb.jpg" alt=""><span data-l="en">Exploring the valley</span><span data-l="it">Esplorando la valle</span></a>
     <a href="img/01_san_marino_alba.jpg"><img loading="lazy" src="img/01_san_marino_alba_t.jpg" alt="San Marino at dawn"><span>San Marino — Monte Titano</span></a>
     <a href="img/05_chiaraluna.jpg"><img loading="lazy" src="img/05_chiaraluna_t.jpg" alt="Val Chiaraluna"><span>Val Chiaraluna</span></a>
     <a href="img/03_calla_neve.jpg"><img loading="lazy" src="img/03_calla_neve_t.jpg" alt="Passo della Calla in snow"><span>Passo della Calla</span></a>
@@ -233,16 +180,16 @@ html[lang=en] .copy b[data-l=en],html[lang=it] .copy b[data-l=it]{display:block}
 
 <footer><div class="wrap">© Speed Valley · <span data-l="en">Press kit v0.1.0</span><span data-l="it">Press kit v0.1.0</span></div></footer>
 
-<div class="lb" id="lb"><img alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot"><button type="button" aria-label="Close">×</button><img alt=""></div>
 <script>
 (function(){
   var d=document.documentElement,btns=document.querySelectorAll('.lang button');
   function set(l){d.lang=l;btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});try{localStorage.setItem('pk-lang',l)}catch(e){}}
   var q=new URLSearchParams(location.search),pr=q.has('print');if(pr)document.querySelectorAll('img').forEach(function(i){i.loading='eager'});
   var l='en';try{l=localStorage.getItem('pk-lang')||((navigator.language||'').slice(0,2)==='it'?'it':'en')}catch(e){}
-  if(q.get('lang'))l=q.get('lang');set(l);btns.forEach(function(b){b.onclick=function(){set(b.dataset.set)}});
+  if(['en','it'].includes(q.get('lang')))l=q.get('lang');if(!['en','it'].includes(l))l='en';set(l);btns.forEach(function(b){b.onclick=function(){set(b.dataset.set)}});
   var lb=document.getElementById('lb'),im=lb.querySelector('img');
-  document.querySelectorAll('.shots a').forEach(function(a){a.onclick=function(e){e.preventDefault();im.src=a.href;lb.classList.add('on')}});
+  document.querySelectorAll('.shots a').forEach(function(a){a.onclick=function(e){e.preventDefault();im.src=a.href;im.alt=a.querySelector('img').alt||(a.querySelector('span[data-l="'+d.lang+'"]')||a.querySelector('span')).textContent;lb.classList.add('on');lb.querySelector('button').focus()}});
   lb.onclick=function(){lb.classList.remove('on')};
   document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
   document.querySelectorAll('.copy button').forEach(function(b){b.onclick=function(){
